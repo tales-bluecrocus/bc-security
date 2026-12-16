@@ -1,3 +1,20 @@
+# [2.5.0](https://github.com/tales-bluecrocus/bc-security/compare/v2.4.0...v2.5.0) (2026-12-17)
+
+
+### Features
+
+* add a `[bc_year]` shortcode that prints the current year in the site's own timezone, so a footer copyright line no longer has to be retyped every January
+* accept `since="2019"` to print a range, with an optional `sep` attribute for the separator
+* register `[current_year]` and `[year]` as aliases, skipping either one a theme or another plugin has already defined
+
+
+### Upgrade Notes
+
+* nothing changes on a site until a footer actually uses the shortcode: it registers on `init` and renders nothing by itself
+* the Heading widget in some page builders does not run shortcodes; use a text or rich-text widget for the copyright line
+* this is not a security feature, and `src/DynamicYear.php` says why it ships here anyway
+
+
 # [2.4.0](https://github.com/tales-bluecrocus/bc-security/compare/v2.3.0...v2.4.0) (2026-10-14)
 
 
