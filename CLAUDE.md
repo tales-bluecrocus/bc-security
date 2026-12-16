@@ -40,6 +40,7 @@ bc-security/
 │   ├── SpamFilter.php          # Honeypot + language + keyword spam filter + contact-form CAPTCHA
 │   ├── KeywordMigration.php    # One-time addition of new default keywords to saved lists
 │   ├── AdminPage.php           # Settings + Logs admin page, CAPTCHA notices
+│   ├── DynamicYear.php         # [bc_year] footer copyright shortcode (not a security feature)
 │   └── LogsTable.php           # WP_List_Table for log display
 ├── .config/                    # Release scripts
 │   ├── bump-version.sh         # Semantic version incrementor
@@ -74,6 +75,7 @@ bc-security/
 | `KeywordMigration` | Appends new default keywords to a saved keyword list once, tracked by `bc_security_keywords_rev` |
 | `AdminPage` | Settings + Logs admin page with tabs, CAPTCHA admin notices, migration notice dismissal |
 | `LogsTable` | WP_List_Table subclass for log display with pagination and filters |
+| `DynamicYear` | `[bc_year]` shortcode for footer copyright lines — the one class here that is not security |
 
 ## How the brute force protection works
 
@@ -416,6 +418,14 @@ Table `wp_bc_form_logs` created via `dbDelta()`. Migration tracked by `bc_securi
 - **Blocked alphabets are on by default and strict** (owner's decision) — the client sites are English-language, and one Cyrillic, Chinese or Arabic letter blocks the submission. Strict also catches look-alike Cyrillic letters swapped into English words to dodge the keyword list. Each alphabet has its own tick box for a site that serves those customers; blocked messages stay readable in Logs.
 - **Keywords match whole words, not substrings** — found anywhere in the text, `ico` blocked every Nicole and Mexico, `defi` every "definitely", `act now` every "contact now", in the name and email fields too. The cost: a keyword glued inside a longer word is no longer caught (`crypto` does not catch `cryptocurrency`, which is why the rollout adds it).
 - **Deliberately not default keywords** — `web design`, `website design`, `outreach`, `outsourcing`, `proxies`: each blocks real enquiries on some client sites (agencies, charities, accountants, estate lawyers). Add them per site.
+- **`DynamicYear` is in a security plugin on purpose, and it is the exception** — a
+  footer year shortcode has nothing to do with security. It ships here because this is the
+  only plugin already installed and auto-updating on every site we manage, and the defect
+  it fixes was on nearly all of them at once: an internal audit found only a handful of
+  installs generating the year, the rest holding one somebody had typed. A separate plugin
+  meant a rollout to every site for 25 lines that will never change again. Treat this as a
+  one-off for a fleet-wide text fix, not an invitation to add unrelated features — anything
+  with its own settings, storage or request handling does not belong here.
 - **Contact-form CAPTCHA is off by default and switched off on upgrade** — the honeypot and keyword filter stop most form spam; CAPTCHA on forms is opt-in per site.
 
 ## Release flow

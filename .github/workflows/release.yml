@@ -42,6 +42,7 @@ jobs:
                     --exclude='composer.json' \
                     --exclude='composer.lock' \
                     --exclude='docs/' \
+                    --exclude='tests/' \
                     --exclude='CLAUDE.md' \
                     --exclude='README.md' \
                     --exclude='*.log'

@@ -189,6 +189,43 @@ the monthly quota, without catching more bots.
 - The old keys stay in the database until the settings are next saved, so a manual
   downgrade still works
 
+### Dynamic Copyright Year
+
+Not a security feature. It is here because this is the only plugin on every client site,
+and the thing it fixes was on nearly all of them at once: footers with the year typed in,
+which quietly go wrong every 1 January.
+
+Use it in any footer text — Elementor's Text Editor widget, Breakdance's Rich Text block,
+Divi / WPBakery / Beaver Builder text modules, and the block or classic editor all run
+shortcodes:
+
+```
+© [bc_year since="2024"] Client Name. All Rights Reserved.
+```
+
+renders `© 2024 – 2026 Client Name. All Rights Reserved.` and becomes `2024 – 2027` on
+1 January, with nothing to edit.
+
+| Form | Renders (in 2026) |
+|------|-------------------|
+| `[bc_year]` | 2026 |
+| `[bc_year since="2024"]` | 2024 – 2026 |
+| `[bc_year since="2026"]` | 2026 |
+| `[bc_year since="2024" sep=" - "]` | 2024 - 2026 |
+
+`since` is ignored unless it is a four-digit year between 1990 and the current year, so a
+typo cannot print `20224 – 2026` across every site.
+
+`[current_year]` and `[year]` work as aliases **where nothing else has claimed them** —
+Astra's footer bar provides `[current_year]` itself, and that keeps working untouched.
+
+The year comes from the site's own timezone (`wp_date()`), not the server's. On a UTC
+server `date('Y')` would roll over at 19:00 on 31 December for a client in New York.
+
+**It does not work in an Elementor Heading widget**, which does not run shortcodes at all.
+A footer built on one has to be switched to a Text Editor widget first. This is the only
+case that prints the raw `[bc_year]` text to visitors, so check it when editing a footer.
+
 ## Requirements
 
 - WordPress 5.5+
