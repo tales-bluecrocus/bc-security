@@ -60,6 +60,9 @@ $bc_captcha->register();
 ( new BcSecurity\UserEnumeration() )->register();
 ( new BcSecurity\UpdateChecker() )->register();
 
+// Not a security feature — see src/DynamicYear.php for why it ships here.
+( new BcSecurity\DynamicYear() )->register();
+
 // Spam protection.
 $bc_logger = new BcSecurity\FormLogger();
 ( new BcSecurity\SpamFilter( new BcSecurity\IpResolver(), $bc_logger, $bc_captcha, $bc_elementor ) )->register();

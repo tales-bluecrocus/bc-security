@@ -43,6 +43,7 @@ rsync -a "$PLUGIN_DIR/" "$BUILD_DIR/bc-security/" \
   --exclude='composer.json' \
   --exclude='composer.lock' \
   --exclude='docs/' \
+  --exclude='tests/' \
   --exclude='CLAUDE.md' \
   --exclude='README.md' \
   --exclude='*.log'
